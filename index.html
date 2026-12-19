@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b22">
+  <meta name="description" content="Personal profile card for Prakash Mandal, Software Engineer.">
+  <title>Prakash Mandal — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0c1c17;
+      --page-glow: #173d2c;
+      --card: #14251f;
+      --card-2: #192e26;
+      --ink: #f3f7ee;
+      --muted: #a7b6aa;
+      --line: rgba(218, 238, 219, .13);
+      --lime: #c7f36b;
+      --lime-ink: #152513;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .3);
+      --java: #f39a61;
+      --spring: #87d47b;
+      --react: #76d6e8;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: #edf3e9;
+      --page-glow: #dcebd3;
+      --card: #fffefa;
+      --card-2: #f5f8f1;
+      --ink: #172b22;
+      --muted: #63746a;
+      --line: rgba(24, 53, 37, .12);
+      --lime: #b7e95d;
+      --lime-ink: #18301d;
+      --shadow: 0 26px 70px rgba(34, 65, 43, .13);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(20px, 5vw, 64px) 18px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 17% 8%, color-mix(in srgb, var(--page-glow) 85%, transparent), transparent 38rem),
+        radial-gradient(ellipse at 90% 88%, color-mix(in srgb, var(--page-glow) 55%, transparent), transparent 32rem),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    button, a { font: inherit; }
+    .profile-card {
+      width: min(100%, 920px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      animation: rise-in .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .banner {
+      position: relative;
+      min-height: 310px;
+      padding: clamp(27px, 5vw, 54px);
+      display: flex;
+      align-items: center;
+      background: linear-gradient(116deg, #123c2c 0%, #1a5838 58%, #83bd4d 145%);
+      isolation: isolate;
+    }
+    .banner::before, .banner::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(228, 255, 191, .15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .banner::before { width: 390px; height: 390px; top: -220px; right: 70px; }
+    .banner::after { width: 270px; height: 270px; bottom: -210px; right: -55px; }
+    .banner-copy { position: relative; z-index: 1; max-width: 590px; padding-right: 210px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 15px;
+      color: #d1e8cf;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--lime); }
+    h1 {
+      margin: 0;
+      color: #fbfff4;
+      font-size: clamp(2.6rem, 7vw, 5.15rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 760;
+      text-wrap: balance;
+    }
+    .role { margin: 18px 0 0; color: #d2e6d5; font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 500; }
+    .avatar {
+      position: absolute;
+      top: 50%;
+      right: clamp(28px, 7vw, 76px);
+      width: clamp(132px, 22vw, 188px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 1px solid rgba(243, 255, 224, .58);
+      border-radius: 32% 68% 50% 50% / 44% 42% 58% 56%;
+      background: linear-gradient(145deg, rgba(209, 243, 155, .94), rgba(148, 207, 97, .82));
+      box-shadow: 0 15px 42px rgba(6, 27, 18, .25), inset 0 0 0 8px rgba(255,255,255,.13);
+      color: #183820;
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-weight: 750;
+      letter-spacing: -.09em;
+      transition: border-radius .35s ease, transform .35s ease;
+    }
+    .avatar:hover { border-radius: 50%; transform: translateY(-50%) rotate(-3deg) scale(1.04); }
+    .avatar span { transform: translateX(-2px); }
+    .card-content { padding: clamp(25px, 5vw, 48px); }
+    .intro-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .section-label { margin: 0 0 18px; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .skill {
+      position: relative;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px 17px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card-2);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 680;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .skill:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--skill) 60%, var(--line)); box-shadow: 0 10px 26px color-mix(in srgb, var(--skill) 12%, transparent); }
+    .skill::before { content: ""; width: 4px; align-self: stretch; margin: -16px 0 -16px -17px; background: var(--skill); }
+    .skill::after { content: ""; position: absolute; width: 76px; height: 76px; right: -30px; bottom: -42px; border-radius: 50%; background: var(--skill); opacity: .12; }
+    .skill-mark { width: 10px; height: 10px; flex: 0 0 auto; border: 2px solid var(--skill); border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb, var(--skill) 16%, transparent); }
+    .skill-java { --skill: var(--java); }
+    .skill-spring { --skill: var(--spring); }
+    .skill-react { --skill: var(--react); }
+    .contact-area { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .email-block { min-width: 0; }
+    .email-address { display: block; overflow-wrap: anywhere; color: var(--ink); font-size: clamp(.94rem, 2.3vw, 1.08rem); font-weight: 620; text-decoration: none; }
+    .email-address:hover { color: var(--spring); }
+    .copy-button, .theme-button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 720;
+      transition: transform .18s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .copy-button { flex: 0 0 auto; padding: 0 19px; background: var(--lime); color: var(--lime-ink); box-shadow: 0 6px 20px rgba(166, 218, 89, .14); }
+    .copy-button:hover { transform: translateY(-2px); box-shadow: 0 9px 24px rgba(166, 218, 89, .26); }
+    .copy-button:active, .theme-button:active { transform: scale(.97); }
+    .social-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 27px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-link {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 650;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+    .social-link:hover { transform: translateY(-2px); background: var(--card-2); border-color: color-mix(in srgb, var(--lime) 45%, var(--line)); }
+    .social-link svg, .copy-button svg, .theme-button svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .theme-button { padding: 0 15px; border-color: var(--line); background: transparent; color: var(--ink); white-space: nowrap; }
+    .theme-button:hover { transform: translateY(-2px); background: var(--card-2); }
+    .status { min-height: 1.25em; margin: 14px 0 0; color: var(--spring); font-size: .88rem; font-weight: 600; }
+    .status.error { color: #ff9f93; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 640px) {
+      body { padding: 18px 13px; }
+      .profile-card { border-radius: 22px; }
+      .banner { min-height: 260px; padding: 30px 25px; align-items: flex-end; }
+      .banner-copy { padding-right: 0; padding-bottom: 2px; max-width: 100%; }
+      .eyebrow { margin-bottom: 11px; font-size: .66rem; }
+      h1 { max-width: 72%; font-size: clamp(2.45rem, 11vw, 3.6rem); }
+      .role { margin-top: 12px; font-size: .97rem; }
+      .avatar { top: 27px; right: 25px; width: 88px; border-radius: 31% 69% 50% 50% / 44% 42% 58% 56%; transform: none; font-size: 2.2rem; }
+      .avatar:hover { transform: rotate(-3deg) scale(1.04); }
+      .skills { grid-template-columns: 1fr; gap: 9px; }
+      .skill { min-height: 65px; padding: 13px 15px; }
+      .skill::before { margin: -13px 0 -13px -15px; }
+      .contact-area { margin-top: 26px; padding-top: 23px; align-items: stretch; flex-direction: column; gap: 14px; }
+      .copy-button { align-self: flex-start; }
+      .social-row { align-items: flex-start; flex-direction: column; }
+      .social-links { gap: 8px; }
+    }
+    @media (max-width: 360px) {
+      .banner { padding-inline: 20px; }
+      .avatar { right: 19px; width: 76px; }
+      h1 { max-width: 75%; font-size: 2.35rem; }
+      .social-link { padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <header class="banner">
+      <div class="banner-copy">
+        <p class="eyebrow">Personal profile</p>
+        <h1 id="profile-name">Prakash<br>Mandal</h1>
+        <p class="role">Software Engineer</p>
+      </div>
+      <div class="avatar" role="img" aria-label="Prakash Mandal monogram"><span>PM</span></div>
+    </header>
+
+    <div class="card-content">
+      <section aria-labelledby="skills-heading">
+        <h2 class="section-label" id="skills-heading">Skills</h2>
+        <div class="skills" aria-label="Three-layer skill stack">
+          <div class="skill skill-java"><span class="skill-mark" aria-hidden="true"></span><span>Java</span></div>
+          <div class="skill skill-spring"><span class="skill-mark" aria-hidden="true"></span><span>Spring Boot</span></div>
+          <div class="skill skill-react"><span class="skill-mark" aria-hidden="true"></span><span>React</span></div>
+        </div>
+      </section>
+
+      <section class="contact-area" aria-labelledby="contact-heading">
+        <div class="email-block">
+          <h2 class="section-label" id="contact-heading">Get in touch</h2>
+          <a class="email-address" href="mailto:prakashkbn2@gmail.com">prakashkbn2@gmail.com</a>
+        </div>
+        <button class="copy-button" id="copy-email" type="button" aria-describedby="copy-status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+          <span>Copy email</span>
+        </button>
+      </section>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+
+      <footer class="social-row">
+        <nav class="social-links" aria-label="Social profiles">
+          <a class="social-link" href="https://www.linkedin.com/in/prakash3639" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.4V11h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.4v6h-3.6v-5.3c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.4H9.2v-11Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-link" href="https://github.com/Prakash3696" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.7-.7 2.1-1.2.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1 .8 2.1V22c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span id="theme-label">Light mode</span>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const copyButton = document.getElementById('copy-email');
+      const status = document.getElementById('copy-status');
+      const email = 'prakashkbn2@gmail.com';
+      const savedTheme = (() => {
+        try { return localStorage.getItem('prakash-profile-theme'); }
+        catch { return null; }
+      })();
+      let currentTheme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+      function applyTheme(theme, remember = false) {
+        currentTheme = theme;
+        root.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        themeIcon.innerHTML = isDark
+          ? '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+        if (remember) {
+          try { localStorage.setItem('prakash-profile-theme', theme); } catch { /* Theme still works for this visit. */ }
+        }
+      }
+      applyTheme(currentTheme);
+
+      themeButton.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true));
+
+      async function copyEmail() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const temporary = document.createElement('textarea');
+            temporary.value = email;
+            temporary.setAttribute('readonly', '');
+            temporary.style.position = 'fixed';
+            temporary.style.opacity = '0';
+            document.body.appendChild(temporary);
+            temporary.select();
+            const copied = document.execCommand('copy');
+            temporary.remove();
+            if (!copied) throw new Error('Copy command was unavailable');
+          }
+          status.textContent = 'Email copied to clipboard.';
+          status.classList.remove('error');
+        } catch {
+          status.textContent = 'Could not copy automatically. Select the email address above and copy it manually.';
+          status.classList.add('error');
+        }
+      }
+      copyButton.addEventListener('click', copyEmail);
+    })();
+  </script>
+</body>
+</html>
